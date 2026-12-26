@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCab — Admin Dashboard</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent: #f59e0b;
+            --text-light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background-color: var(--bg-dark);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand {
+            color: var(--text-light);
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--accent); }
+
+        .nav-btn {
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-row h2 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .table-card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 14px 16px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .bg-confirmed { background: #dbeafe; color: #1e40af; }
+        .bg-completed { background: #d1fae5; color: #065f46; }
+        .bg-cancelled { background: #fee2e2; color: #991b1b; }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .btn-done { background: #10b981; }
+        .btn-done:hover { background: #059669; }
+        .btn-cancel { background: #ef4444; }
+        .btn-cancel:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" href="/">🚖 Quick<span>Cab</span> Admin</a>
+    <a href="/" class="nav-btn">← Live Booking Site</a>
+</nav>
+
+<div class="container">
+    <div class="header-row">
+        <h2>Manage Cab Bookings</h2>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Passenger</th>
+                    <th>Pickup ➔ Drop-off</th>
+                    <th>Cab & Distance</th>
+                    <th>Total Fare</th>
+                    <th>Scheduled Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td><strong>#{{ b.id }}</strong></td>
+                    <td>
+                        <strong>{{ b.customer_name }}</strong><br>
+                        <span style="color:#64748b; font-size:13px;">{{ b.phone }}</span>
+                    </td>
+                    <td>{{ b.pickup }} ➔ {{ b.dropoff }}</td>
+                    <td><strong>{{ b.cab_type }}</strong> ({{ b.distance_km }} km)</td>
+                    <td style="color:#10b981; font-weight:800; font-size:15px;">₹{{ b.fare }}</td>
+                    <td>{{ b.ride_date }}</td>
+                    <td>
+                        {% if b.status == 'Confirmed' %}<span class="badge bg-confirmed">Confirmed</span>
+                        {% elif b.status == 'Completed' %}<span class="badge bg-completed">Completed</span>
+                        {% else %}<span class="badge bg-cancelled">Cancelled</span>{% endif %}
+                    </td>
+                    <td>
+                        <a href="/update_status/{{ b.id }}/Completed" class="action-btn btn-done">Complete</a>
+                        <a href="/update_status/{{ b.id }}/Cancelled" class="action-btn btn-cancel">Cancel</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align:center; padding:30px; color:#64748b;">No bookings received yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

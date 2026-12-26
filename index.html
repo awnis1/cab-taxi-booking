@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCab — Instant City & Airport Rides</title>
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f1f5f9; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+        .navbar { background: #0f172a; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .brand { color: #f8fafc; font-size: 24px; font-weight: 800; text-decoration: none; }
+        .brand span { color: #f59e0b; }
+        .nav-btn { color: #f8fafc; border: 1px solid #475569; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+        .nav-btn:hover { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+        .hero { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; padding: 45px 5% 70px; }
+        .hero-container { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 45px; align-items: center; }
+        .hero-text h1 { font-size: 40px; font-weight: 800; margin-bottom: 14px; }
+        .hero-text h1 span { color: #f59e0b; }
+        .hero-text p { color: #94a3b8; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+        .car-showcase { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 20px; }
+        .car-showcase img { width: 100%; max-width: 380px; border-radius: 10px; }
+        .car-badge { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 20px; margin-top: 10px; }
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .feature-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 12px; border-radius: 10px; font-size: 13px; }
+        .booking-card { background: #fff; color: #1e293b; padding: 30px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+        .booking-card h2 { font-size: 22px; margin-bottom: 18px; }
+        .cab-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .cab-option input[type="radio"] { display: none; }
+        .cab-label { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 6px; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; text-align: center; height: 100%; }
+        .cab-option input[type="radio"]:checked + .cab-label { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 4px 12px rgba(245,158,11,0.25); }
+        .cab-icon { font-size: 24px; margin-bottom: 4px; }
+        .cab-thumb { width: 54px; height: 30px; object-fit: contain; margin-bottom: 4px; }
+        .cab-name { font-weight: 700; font-size: 14px; }
+        .cab-rate { font-size: 12px; color: #64748b; }
+        .form-group { margin-bottom: 13px; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 14px; background: #f8fafc; }
+        input:focus { outline: none; border-color: #f59e0b; background: #fff; }
+        .fare-summary { background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 10px; padding: 12px 16px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; }
+        .fare-price { font-size: 26px; font-weight: 800; color: #10b981; }
+        .submit-btn { width: 100%; background: #f59e0b; color: #0f172a; border: none; padding: 14px; font-size: 16px; font-weight: 800; border-radius: 10px; cursor: pointer; }
+        .submit-btn:hover { background: #d97706; }
+        .alert-success { background: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; padding: 14px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
+        footer { margin-top: auto; background: #0f172a; color: #94a3b8; text-align: center; padding: 18px; font-size: 13px; }
+        @media (max-width: 850px) { .hero-container, .row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" href="/">🚖 Quick<span>Cab</span></a>
+    <a href="/admin" class="nav-btn">Admin Panel</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>Your Ride, <span>On Time</span>, Every Time.</h1>
+            <p>Book comfortable Hyundai Aura sedans, hatchbacks, and SUVs in seconds with transparent per-km pricing.</p>
+            <div class="car-showcase">
+                <img src="{{ url_for('static', filename='aura.png') }}" alt="Hyundai Aura Sedan">
+                <div><span class="car-badge">⭐ Featured Sedan: Hyundai Aura (AC • 4 Seater)</span></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">⚡ Instant Confirmation</div>
+                <div class="feature-item">🛡️ Verified Drivers</div>
+                <div class="feature-item">💰 Upfront Fare Estimate</div>
+                <div class="feature-item">🕒 24/7 Airport Pickup</div>
+            </div>
+        </div>
+
+        <div class="booking-card">
+            <h2>Book Your Ride</h2>
+
+            {% if booking %}
+            <div class="alert-success">
+                <strong>✅ Booking Confirmed! (ID: #{{ booking.id }})</strong><br>
+                Passenger: {{ booking.name }} | Route: {{ booking.pickup }} ➔ {{ booking.dropoff }}<br>
+                Cab: {{ booking.cab_type }} | Time: {{ booking.ride_date }} | <strong>Fare: ₹{{ booking.fare }}</strong>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/">
+                <label>Select Cab Category</label>
+                <div class="cab-options">
+                    <div class="cab-option">
+                        <input type="radio" name="cab_type" id="mini" value="Mini" data-rate="12" onchange="calculateEstimate()">
+                        <label class="cab-label" for="mini">
+                            <span class="cab-icon">🚗</span>
+                            <span class="cab-name">Mini</span>
+                            <span class="cab-rate">₹12/km</span>
+                        </label>
+                    </div>
+                    <div class="cab-option">
+                        <input type="radio" name="cab_type" id="sedan" value="Sedan" data-rate="16" checked onchange="calculateEstimate()">
+                        <label class="cab-label" for="sedan">
+                            <img class="cab-thumb" src="{{ url_for('static', filename='aura.png') }}" alt="Aura">
+                            <span class="cab-name">Sedan (Aura)</span>
+                            <span class="cab-rate">₹16/km</span>
+                        </label>
+                    </div>
+                    <div class="cab-option">
+                        <input type="radio" name="cab_type" id="suv" value="SUV" data-rate="22" onchange="calculateEstimate()">
+                        <label class="cab-label" for="suv">
+                            <span class="cab-icon">🚙</span>
+                            <span class="cab-name">SUV</span>
+                            <span class="cab-rate">₹22/km</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="phone" placeholder="10-digit mobile number" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Pickup Location</label>
+                        <input type="text" name="pickup" placeholder="e.g. Patna Junction" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Drop-off Location</label>
+                        <input type="text" name="dropoff" placeholder="e.g. Patna Airport" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Approx. Distance (km)</label>
+                    <input type="number" step="0.5" min="1" name="distance" id="distance" value="5" oninput="calculateEstimate()" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Pickup Date</label>
+                        <input type="date" name="pickup_date" id="pickup_date" onclick="this.showPicker()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pickup Time</label>
+                        <input type="time" name="pickup_time" id="pickup_time" onclick="this.showPicker()" required>
+                    </div>
+                </div>
+
+                <div class="fare-summary">
+                    <div>
+                        <div style="font-size:14px; font-weight:600; color:#475569;">Estimated Total Fare</div>
+                        <div style="font-size:12px; color:#94a3b8;">Includes base fare & AC</div>
+                    </div>
+                    <div class="fare-price" id="fare_display">₹80</div>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm & Book Cab ➔</button>
+<img src="{{ url_for('static', filename='aura1.png') }}" alt="Hyundai Aura Sedan">
