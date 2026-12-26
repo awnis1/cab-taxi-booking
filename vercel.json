@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/admin", "destination": "/app.py" },
+    { "source": "/update_status/(.*)", "destination": "/app.py" },
     { "source": "/static/(.*)", "destination": "/$1" },
     { "source": "/(.*)", "destination": "/app.py" }
   ]
