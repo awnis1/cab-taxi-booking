@@ -3,13 +3,13 @@ import sqlite3
 import os
 from datetime import datetime
 
-# Look in the main folder ('.') for templates and static images
 app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='/static')
 
-@app.route('/static/<path:filename>')
-def serve_static(filename):
-    return send_from_directory('.', filename)
-# Base rates per km in INR (₹)
+if os.environ.get("VERCEL"):
+    DB_NAME = "/tmp/cab_bookings.db"
+else:
+    DB_NAME = "cab_bookings.db"
+
 CAB_RATES = {
     "Mini": 12,
     "Sedan": 16,
@@ -36,8 +36,15 @@ def init_db():
         ''')
         conn.commit()
 
+init_db()
+
+@app.route('/static/<path:filename>')
+def serve_static(filename):
+    return send_from_directory('.', filename)
+
 @app.route('/', methods=['GET', 'POST'])
 def index():
+    init_db()
     booking_success = None
     if request.method == 'POST':
         name = request.form['name']
@@ -47,12 +54,10 @@ def index():
         cab_type = request.form['cab_type']
         distance = float(request.form['distance'])
         
-        # Combine separate date and time inputs
         pickup_date = request.form['pickup_date']
         pickup_time = request.form['pickup_time']
         ride_date = f"{pickup_date} at {pickup_time}"
 
-        # Calculate total fare (Minimum fare ₹50)
         rate = CAB_RATES.get(cab_type, 15)
         fare = max(50.0, round(distance * rate, 2))
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -80,6 +85,7 @@ def index():
 
 @app.route('/admin')
 def admin():
+    init_db()
     with sqlite3.connect(DB_NAME) as conn:
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
@@ -89,6 +95,7 @@ def admin():
 
 @app.route('/update_status/<int:booking_id>/<new_status>')
 def update_status(booking_id, new_status):
+    init_db()
     with sqlite3.connect(DB_NAME) as conn:
         cursor = conn.cursor()
         cursor.execute("UPDATE bookings SET status = ? WHERE id = ?", (new_status, booking_id))
@@ -96,5 +103,4 @@ def update_status(booking_id, new_status):
     return redirect(url_for('admin'))
 
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
