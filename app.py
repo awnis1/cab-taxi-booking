@@ -1,9 +1,15 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, send_from_directory
 import sqlite3
+import os
 from datetime import datetime
 
-app = Flask(__name__)
-DB_NAME = "cab_bookings.db"
+# Look in the main folder ('.') for templates and static images
+app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='/static')
+
+@app.route('/static/<path:filename>')
+def serve_static(filename):
+    return send_from_directory('.', filename)
+
 
 # Base rates per km in INR (₹)
 CAB_RATES = {
