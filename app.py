@@ -9,8 +9,6 @@ app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='/
 @app.route('/static/<path:filename>')
 def serve_static(filename):
     return send_from_directory('.', filename)
-
-
 # Base rates per km in INR (₹)
 CAB_RATES = {
     "Mini": 12,
