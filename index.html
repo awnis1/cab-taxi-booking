@@ -96,6 +96,7 @@
                     <div class="cab-option">
                         <input type="radio" name="cab_type" id="sedan" value="Sedan" data-rate="16" checked onchange="calculateEstimate()">
                         <label class="cab-label" for="sedan">
+                            <img class="cab-thumb" src="{{ url_for('static', filename='aura1.jpg') }}" alt="Aura">
                             <img class="cab-thumb" src="{{ url_for('static', filename='aura.png') }}" alt="Aura">
                             <span class="cab-name">Sedan (Aura)</span>
                             <span class="cab-rate">₹16/km</span>
