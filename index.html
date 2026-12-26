@@ -74,13 +74,13 @@
         <div class="booking-card">
             <h2>Book Your Ride</h2>
 
-            {% if booking %}
-            <div class="alert-success">
-                <strong>✅ Booking Confirmed! (ID: #{{ booking.id }})</strong><br>
-                Passenger: {{ booking.name }} | Route: {{ booking.pickup }} ➔ {{ booking.dropoff }}<br>
-                Cab: {{ booking.cab_type }} | Time: {{ booking.ride_date }} | <strong>Fare: ₹{{ booking.fare }}</strong>
-            </div>
-            {% endif %}
+         #   {% if booking %}
+         #   <div class="alert-success">
+         #       <strong>✅ Booking Confirmed! (ID: #{{ booking.id }})</strong><br>
+          #      Passenger: {{ booking.name }} | Route: {{ booking.pickup }} ➔ {{ booking.dropoff }}<br>
+        #        Cab: {{ booking.cab_type }} | Time: {{ booking.ride_date }} | <strong>Fare: ₹{{ booking.fare }}</strong>
+         #   </div>
+        #    {% endif %}
 
             <form method="POST" action="/">
                 <label>Select Cab Category</label>
@@ -96,7 +96,6 @@
                     <div class="cab-option">
                         <input type="radio" name="cab_type" id="sedan" value="Sedan" data-rate="16" checked onchange="calculateEstimate()">
                         <label class="cab-label" for="sedan">
-                            <img class="cab-thumb" src="{{ url_for('static', filename='aura1.jpg') }}" alt="Aura">
                             <img class="cab-thumb" src="{{ url_for('static', filename='aura.png') }}" alt="Aura">
                             <span class="cab-name">Sedan (Aura)</span>
                             <span class="cab-rate">₹16/km</span>
