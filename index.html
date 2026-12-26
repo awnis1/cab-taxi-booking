@@ -74,13 +74,13 @@
         <div class="booking-card">
             <h2>Book Your Ride</h2>
 
-         #   {% if booking %}
-         #   <div class="alert-success">
-         #       <strong>✅ Booking Confirmed! (ID: #{{ booking.id }})</strong><br>
-          #      Passenger: {{ booking.name }} | Route: {{ booking.pickup }} ➔ {{ booking.dropoff }}<br>
-        #        Cab: {{ booking.cab_type }} | Time: {{ booking.ride_date }} | <strong>Fare: ₹{{ booking.fare }}</strong>
-         #   </div>
-        #    {% endif %}
+            {% if booking %}
+            <div class="alert-success">
+                <strong>✅ Booking Confirmed! (ID: #{{ booking.id }})</strong><br>
+                Passenger: {{ booking.name }} | Route: {{ booking.pickup }} ➔ {{ booking.dropoff }}<br>
+                Cab: {{ booking.cab_type }} | Time: {{ booking.ride_date }} | <strong>Fare: ₹{{ booking.fare }}</strong>
+            </div>
+            {% endif %}
 
             <form method="POST" action="/">
                 <label>Select Cab Category</label>
